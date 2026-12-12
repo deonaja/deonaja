@@ -1,0 +1,47 @@
+name: Update profile card
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # daily at 00:00 UTC (07:00 WIB)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "card/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-card
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python card/update_stats.py
+
+      - name: Build SVG cards
+        run: python card/build_card.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add card/stats.json dark_mode.svg light_mode.svg
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: refresh profile card stats"
+            git push
+          fi

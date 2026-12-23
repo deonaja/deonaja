@@ -3,7 +3,7 @@
   <img alt="Made Naradeon Handika Pramesta — Software Engineering & Applied Computer Vision, Telkom University (GPA 3.85). 2nd Place International at C2C-CTF 2026, 2nd author at IEEE ICoICT 2026. Open to Semester 8 internships from Jan–Feb 2027." src="https://raw.githubusercontent.com/deonaja/deonaja/main/light_mode.svg">
 </picture>
 
-[Email](mailto:deonpwa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/made-naradeon) · [IEEE ICoICT 2026 paper](https://doi.org/10.1109/ICoICT71118.2026.11664770)
+[Portfolio](https://made-naradeon.vercel.app) · [Email](mailto:deonpwa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/made-naradeon) · [IEEE ICoICT 2026 paper](https://doi.org/10.1109/ICoICT71118.2026.11664770)
 
 ### Featured Work
 
